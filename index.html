@@ -16,26 +16,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#000;--ink:#fff;--soft:#b9bccb;--card:#101119;--line:#2a2c3b;--azul:#12b8f0;--roxo:#5a35ee;--rosa:#e2308a;--laranja:#ff7a0c}
+:root{--cena:350px;--fita:350px;--bg:#000;--ink:#fff;--soft:#b9bccb;--card:#101119;--line:#2a2c3b;--azul:#12b8f0;--roxo:#5a35ee;--rosa:#e2308a;--laranja:#ff7a0c}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:400 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Oxanium,Figtree,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
 p{margin:0}a{color:inherit;text-decoration:none}img,svg{display:block}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
-main{max-width:560px;margin:auto;padding:0 18px 36px}
+.resto{max-width:560px;margin:auto;padding:0 18px 36px}
 
-/* símbolo sendo impresso */
-.cena{position:relative;height:326px;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;background:url(img/fita-direita.webp) 100% 0/min(78vw,350px) auto no-repeat,url(img/fita-esquerda.webp) 0 calc(100% - 56px)/min(74vw,330px) auto no-repeat,#000;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
-.peca{position:absolute;left:50%;bottom:44px;width:170px;height:214px;margin-left:-85px;animation:sobe 3.2s linear both}
-.peca img{width:100%;height:100%}
-.bico{position:absolute;left:50%;bottom:258px;width:64px;height:66px;margin-left:-32px;animation:bico 3.2s linear both}
-.bico svg{animation:vai .4s ease-in-out 8 alternate both}
-.mesa{position:absolute;left:50%;bottom:26px;width:min(86%,400px);transform:translateX(-50%)}
-@keyframes sobe{from{clip-path:inset(100% -9px 0)}to{clip-path:inset(0 -9px 0)}}
-@keyframes bico{from{transform:translateY(214px)}to{transform:none}}
-@keyframes vai{0%{transform:translateX(-62px)}100%{transform:translateX(62px)}}
-.fim .bico svg{animation:none}
+/* topo: a impressora faz o logo (cena.js) */
+.topo{position:relative;overflow:hidden}
+.topo::before{content:"";position:absolute;inset:0 0 auto;height:var(--cena);background:url(img/fita-direita.webp) 100% 0/min(78vw,var(--fita)) auto no-repeat,url(img/fita-esquerda.webp) 0 calc(100% - 56px)/min(74vw,var(--fita)) auto no-repeat;opacity:.28;transition:opacity 1.2s}
+.topo.acesa::before{opacity:1}
+.cena{position:relative;height:var(--cena)}
+.info{position:relative;max-width:560px;margin:auto;padding:0 18px}
+.cena canvas{position:absolute;inset:0;width:100%;height:100%}
+.cena button{position:absolute;right:max(8px,50% - 230px);bottom:14px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:#c9cce0;cursor:pointer}
+.cena button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
 
 header{text-align:center;padding-top:8px}
 h1{font-size:40px}
@@ -76,17 +75,62 @@ blockquote p{margin:6px 0 10px;font-size:17px}
 blockquote footer{margin:0;text-align:left}
 section{scroll-margin-top:16px}
 footer{margin-top:36px;text-align:center;color:var(--soft);font-size:14px}
+
+/* tablet em pé */
+@media(min-width:700px){
+:root{--cena:450px;--fita:520px}
+.info,.resto{max-width:760px;padding-inline:28px}
+h1{font-size:52px}header p{font-size:20px}
+.tecla{font-size:17px;padding-block:20px 16px}.tecla svg{width:34px;height:34px}
+h2{font-size:30px}
+#falas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nome{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.nome img{height:100%;min-height:300px;aspect-ratio:auto}
+.nome div{padding:32px}
+}
+/* celular deitado, notebook, computador e TV: impressora de um lado, botões do outro */
+@media(min-width:640px) and (orientation:landscape){
+:root{--cena:clamp(300px,100vh - 40px,350px);--fita:250px}
+.topo{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;padding-inline:max(16px,50vw - 590px)}
+.info{width:100%;max-width:520px;margin:0;padding:0 8px}
+header{padding-top:0}
+.redes{margin:20px 0 10px}
+}
+@media(min-width:960px) and (orientation:landscape){
+:root{--cena:clamp(380px,78vh,600px);--fita:560px}
+h1{font-size:60px}header p{font-size:22px}
+header,.nota{text-align:left}
+.resto{max-width:1180px}
+#lista{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#lista .card:first-child:nth-last-child(odd){grid-column:auto}
+#lista .card:first-child:nth-last-child(odd) img{aspect-ratio:1;object-position:50% 50%}
+#lista .card:first-child:nth-last-child(odd) h3,.card h3{font-size:20px}
+.card div{padding:18px 20px 22px}.card p{font-size:16px}
+.todos{max-width:360px;margin:20px auto 0}
+.nome img{max-height:440px}.nome div{padding:48px}.nome h2{font-size:36px}.nome p{font-size:18px}.nome .bt{max-width:280px}
+section{margin-top:56px}
+}
+/* TV e monitor grande: aumenta tudo para ler de longe */
+@media(min-width:1900px) and (min-height:900px){:root{--z:1.3}}
+@media(min-width:2500px) and (min-height:1200px){:root{--z:1.75}}
+@media(min-width:3600px) and (min-height:1800px){:root{--z:2.6}}
+@media(min-width:1900px) and (min-height:900px){
+:root{--cena:600px}
+main{zoom:var(--z)}
+.topo{padding-inline:calc(50vw/var(--z) - 590px)}
+}
 @media(max-width:350px){h1{font-size:34px}.tecla{font-size:14px}}
-@media(prefers-reduced-motion:reduce){*,.bico svg{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,.cena::before{transition:none!important}}
 </style>
 </head>
 <body>
-<main id="pagina">
-<div class="cena" aria-hidden="true">
-<svg class="mesa" viewBox="0 0 400 34"><path d="M46 0h308l46 22H0z" fill="#262838"/><path d="M0 22h400v8a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#14151f"/><path d="M46 0h308l3 1.500H43z" fill="#5a5e7c"/></svg>
-<div class="peca"><img src="img/simbolo.webp" alt=""></div>
-<div class="bico"><svg width="64" height="66" viewBox="0 0 64 66"><rect x="8" width="48" height="34" rx="5" fill="#3a3d52"/><rect x="8" width="16" height="34" rx="5" fill="#565a76"/><path d="M14 9h36M14 17h36M14 25h36" stroke="#1b1c28" stroke-width="3"/><path d="M18 34h28v10H18z" fill="#c9772b"/><path d="M18 34h9v10h-9z" fill="#f0a558"/><path d="M22 44h20l-7 16h-6z" fill="#e0a13c"/><path d="M22 44h7l1.500 16H29z" fill="#ffd486"/><circle cx="32" cy="62.500" r="3" fill="#ffb300"/></svg></div>
+<main>
+<div class="topo">
+<div class="cena">
+<canvas aria-hidden="true"></canvas>
+<button type="button" hidden aria-label="Ver a impressão de novo" title="Ver de novo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v5h5"/></svg></button>
 </div>
+<div class="info">
 <header>
 <h1>Formia Lab</h1>
 <p>Peças impressas em 3D para casa, mesa e presente</p>
@@ -97,6 +141,9 @@ footer{margin-top:36px;text-align:center;color:var(--soft);font-size:14px}
 <a class="tecla" href="https://ig.me/m/formialab_"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>Direct</a>
 </nav>
 <a class="nota" href="#avaliacoes"><span class="est" aria-hidden="true">★★★★★</span> <b>4,9 de 5</b> na Shopee, em 31 avaliações</a>
+</div>
+</div>
+<div class="resto">
 <section>
 <h2>Em destaque na loja</h2>
 <div id="lista"></div>
@@ -116,6 +163,7 @@ footer{margin-top:36px;text-align:center;color:var(--soft);font-size:14px}
 </div>
 </section>
 <footer>Formia Lab, impressão 3D</footer>
+</div>
 </main>
 <script>
 {
@@ -147,8 +195,8 @@ for(const f of FALAS){
   q.append(e,el('p',{textContent:'“'+f.texto+'”'}),el('footer',{textContent:f.peca}));
   document.getElementById('falas').append(q);
 }
-document.querySelector('.bico').addEventListener('animationend',e=>{if(e.animationName==='bico')document.getElementById('pagina').classList.add('fim')});
 }
 </script>
+<script src="cena.js"></script>
 </body>
 </html>
