@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Formia Lab links</title>
+<meta name="claude:search" content="Página de links da bio da Formia Lab, loja de impressão 3D. Leva para a loja na Shopee, o Instagram e o Direct, e mostra peças em destaque para casa e mesa. Fundo preto com fitas de luz e o símbolo da marca em azul, roxo, rosa e laranja sendo impresso em 3D. Estilo Linktree, link in bio.">
+<meta name="description" content="Peças impressas em 3D para casa, mesa e presente. Loja na Shopee, Instagram e Direct da Formia Lab.">
+<meta property="og:title" content="Formia Lab, impressão 3D">
+<meta property="og:description" content="Peças impressas em 3D para casa, mesa e presente.">
+<meta property="og:image" content="https://formialab.github.io/img/compartilhar.jpg">
+<meta property="og:url" content="https://formialab.github.io/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#000;--ink:#fff;--soft:#b9bccb;--card:#101119;--line:#2a2c3b;--azul:#12b8f0;--roxo:#5a35ee;--rosa:#e2308a;--laranja:#ff7a0c}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:400 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oxanium,Figtree,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit;text-decoration:none}img,svg{display:block}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+main{max-width:560px;margin:auto;padding:0 18px 36px}
+
+/* símbolo sendo impresso */
+.cena{position:relative;height:326px;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;background:url(img/fita-direita.webp) 100% 0/min(78vw,350px) auto no-repeat,url(img/fita-esquerda.webp) 0 calc(100% - 56px)/min(74vw,330px) auto no-repeat,#000;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+.peca{position:absolute;left:50%;bottom:44px;width:170px;height:214px;margin-left:-85px;animation:sobe 3.2s linear both}
+.peca img{width:100%;height:100%}
+.bico{position:absolute;left:50%;bottom:258px;width:64px;height:66px;margin-left:-32px;animation:bico 3.2s linear both}
+.bico svg{animation:vai .4s ease-in-out 8 alternate both}
+.mesa{position:absolute;left:50%;bottom:26px;width:min(86%,400px);transform:translateX(-50%)}
+@keyframes sobe{from{clip-path:inset(100% -9px 0)}to{clip-path:inset(0 -9px 0)}}
+@keyframes bico{from{transform:translateY(214px)}to{transform:none}}
+@keyframes vai{0%{transform:translateX(-62px)}100%{transform:translateX(62px)}}
+.fim .bico svg{animation:none}
+
+header{text-align:center;padding-top:8px}
+h1{font-size:40px}
+header p{color:#dcdeea;font-size:17px;margin-top:6px;text-wrap:balance}
+.redes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 16px}
+.tecla{--c:var(--laranja);--e:#8f3f00;display:grid;justify-items:center;gap:7px;padding:15px 4px 12px;border-radius:14px;background:var(--c);color:#140700;font-weight:700;font-size:15px;box-shadow:0 7px 0 var(--e);transition:transform .12s,box-shadow .12s}
+.tecla:nth-child(2){--c:#c9216f;--e:#6d0c3b;color:#fff}.tecla:nth-child(3){--c:var(--roxo);--e:#2c1590;color:#fff}
+.tecla:active{transform:translateY(5px);box-shadow:0 2px 0 var(--e)}
+.tecla svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nota{margin-top:24px;text-align:center;color:var(--soft);font-size:15px}
+.nota b{color:#fff}
+
+section{margin-top:38px}
+h2{font-size:25px;margin-bottom:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.card div{padding:14px 14px 16px}
+.card h3{font-size:17px}
+.card p{color:var(--soft);font-size:15px;margin-top:5px}
+#lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#lista .card:first-child:nth-last-child(odd){grid-column:1/-1}
+#lista .card:first-child:nth-last-child(odd) img{aspect-ratio:3/2;object-position:50% 25%}
+#lista .card:first-child:nth-last-child(odd) h3{font-size:21px}
+.ver{display:inline-block;margin-top:10px;font-weight:600;font-size:15px;color:#5fd2fb}
+.bt{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 20px;border-radius:12px;background:#fff;color:#0a0a12;font-weight:700;font-size:16px;text-align:center}
+.todos{margin-top:12px;background:none;color:#fff;border:1px solid #5b5e74}
+.nome{background:var(--roxo);border-radius:20px;overflow:hidden}
+.nome img{width:100%;aspect-ratio:16/11;object-fit:cover;object-position:50% 72%}
+.nome div{padding:22px 20px}
+.nome p{margin:8px 0 18px;color:#efeaff}
+footer{margin-top:36px;text-align:center;color:var(--soft);font-size:14px}
+@media(max-width:350px){h1{font-size:34px}.tecla{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,.bico svg{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="pagina">
+<div class="cena" aria-hidden="true">
+<svg class="mesa" viewBox="0 0 400 34"><path d="M46 0h308l46 22H0z" fill="#262838"/><path d="M0 22h400v8a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#14151f"/><path d="M46 0h308l3 1.500H43z" fill="#5a5e7c"/></svg>
+<div class="peca"><img src="img/simbolo.webp" alt=""></div>
+<div class="bico"><svg width="64" height="66" viewBox="0 0 64 66"><rect x="8" width="48" height="34" rx="5" fill="#3a3d52"/><rect x="8" width="16" height="34" rx="5" fill="#565a76"/><path d="M14 9h36M14 17h36M14 25h36" stroke="#1b1c28" stroke-width="3"/><path d="M18 34h28v10H18z" fill="#c9772b"/><path d="M18 34h9v10h-9z" fill="#f0a558"/><path d="M22 44h20l-7 16h-6z" fill="#e0a13c"/><path d="M22 44h7l1.500 16H29z" fill="#ffd486"/><circle cx="32" cy="62.500" r="3" fill="#ffb300"/></svg></div>
+</div>
+<header>
+<h1>Formia Lab</h1>
+<p>Peças impressas em 3D para casa, mesa e presente</p>
+</header>
+<nav class="redes" aria-label="Links da Formia Lab">
+<a class="tecla" href="https://br.shp.ee/xcdLw2Ec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5z"/><path d="M8.500 8a3.500 4.500 0 0 1 7 0"/></svg>Loja Shopee</a>
+<a class="tecla" href="https://www.instagram.com/formialab_/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><path d="M17.200 6.800h.01"/></svg>Instagram</a>
+<a class="tecla" href="https://ig.me/m/formialab_"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>Direct</a>
+</nav>
+<p class="nota">Nota <b>4,9 de 5</b> na Shopee, em 31 avaliações</p>
+<section>
+<h2>Em destaque na loja</h2>
+<div id="lista"></div>
+<a class="bt todos" href="https://br.shp.ee/xcdLw2Ec">Ver todas as peças</a>
+</section>
+<section class="nome">
+<img src="img/suporte-nome.jpg" alt="Chaveiros verdes com nomes, e um deles aberto como suporte de celular">
+<div>
+<h2>Quer uma peça com nome?</h2>
+<p>Este chaveiro vira suporte de celular. Conte no Direct qual nome e quantas peças você precisa.</p>
+<a class="bt" href="https://ig.me/m/formialab_">Pedir pelo Direct</a>
+</div>
+</section>
+<footer>Formia Lab, impressão 3D</footer>
+</main>
+<script>
+{
+// PEÇAS EM DESTAQUE: uma linha por peça. A primeira aparece maior quando o total é ímpar.
+// Para trocar, mude a foto (pasta img), o título, o texto e o link do anúncio. Só use anúncio ativo.
+const PECAS = [
+  {foto:"img/headset.jpg", titulo:"Suporte de headset para mesa", texto:"Prende na borda da mesa e deixa o fone sempre à mão.", link:"https://shopee.com.br/product/1490241132/58269969663"},
+  {foto:"img/gancho.jpg", titulo:"Gancho para toalha e roupa", texto:"Para banheiro, quarto e cozinha.", link:"https://shopee.com.br/product/1490241132/58270885003"},
+  {foto:"img/algodao.jpg", titulo:"Organizador de algodão e cotonetes", texto:"Tudo junto na penteadeira.", link:"https://shopee.com.br/product/1490241132/58269990872"}
+];
+const el=(t,p)=>Object.assign(document.createElement(t),p);
+for(const p of PECAS){
+  const a=el('a',{className:'card',href:p.link}),d=el('div',{});
+  d.append(el('h3',{textContent:p.titulo}),el('p',{textContent:p.texto}),el('span',{className:'ver',textContent:'Ver na Shopee'}));
+  a.append(el('img',{src:p.foto,alt:'',width:716,height:716}),d);
+  document.getElementById('lista').append(a);
+}
+document.querySelector('.bico').addEventListener('animationend',e=>{if(e.animationName==='bico')document.getElementById('pagina').classList.add('fim')});
+}
+</script>
+</body>
+</html>
