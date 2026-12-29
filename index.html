@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Formia Lab links</title>
-<meta name="claude:search" content="Página de links da bio da Formia Lab, loja de impressão 3D. Leva para a loja na Shopee, o Instagram e o Direct, e mostra peças em destaque para casa e mesa. Fundo preto com fitas de luz e o símbolo da marca em azul, roxo, rosa e laranja sendo impresso em 3D. Estilo Linktree, link in bio.">
+<meta name="claude:search" content="Página de links da bio da Formia Lab, loja de impressão 3D. Leva para a loja na Shopee, o Instagram e o Direct, e mostra peças em destaque e avaliações de clientes. Fundo preto com fitas de luz e o símbolo da marca em azul, roxo, rosa e laranja sendo impresso em 3D. Estilo Linktree, link in bio.">
 <meta name="description" content="Peças impressas em 3D para casa, mesa e presente. Loja na Shopee, Instagram e Direct da Formia Lab.">
 <meta property="og:title" content="Formia Lab, impressão 3D">
 <meta property="og:description" content="Peças impressas em 3D para casa, mesa e presente.">
@@ -45,7 +45,7 @@ header p{color:#dcdeea;font-size:17px;margin-top:6px;text-wrap:balance}
 .tecla:nth-child(2){--c:#c9216f;--e:#6d0c3b;color:#fff}.tecla:nth-child(3){--c:var(--roxo);--e:#2c1590;color:#fff}
 .tecla:active{transform:translateY(5px);box-shadow:0 2px 0 var(--e)}
 .tecla svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.nota{margin-top:24px;text-align:center;color:var(--soft);font-size:15px}
+.nota{display:block;margin-top:12px;padding:12px 0;text-align:center;color:var(--soft);font-size:15px}
 .nota b{color:#fff}
 
 section{margin-top:38px}
@@ -66,6 +66,15 @@ h2{font-size:25px;margin-bottom:14px}
 .nome img{width:100%;aspect-ratio:16/11;object-fit:cover;object-position:50% 72%}
 .nome div{padding:22px 20px}
 .nome p{margin:8px 0 18px;color:#efeaff}
+.est{color:#ffb81f;letter-spacing:2px}
+.placar{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.placar b{flex:none;font:700 clamp(32px,10vw,46px)/1 Oxanium,Figtree,sans-serif;color:#ffb81f;white-space:nowrap}
+.placar span{color:#dcdeea}
+#falas{display:grid;gap:12px}
+blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+blockquote p{margin:6px 0 10px;font-size:17px}
+blockquote footer{margin:0;text-align:left}
+section{scroll-margin-top:16px}
 footer{margin-top:36px;text-align:center;color:var(--soft);font-size:14px}
 @media(max-width:350px){h1{font-size:34px}.tecla{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,.bico svg{animation:none!important;transition:none!important}}
@@ -87,11 +96,16 @@ footer{margin-top:36px;text-align:center;color:var(--soft);font-size:14px}
 <a class="tecla" href="https://www.instagram.com/formialab_/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><path d="M17.200 6.800h.01"/></svg>Instagram</a>
 <a class="tecla" href="https://ig.me/m/formialab_"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>Direct</a>
 </nav>
-<p class="nota">Nota <b>4,9 de 5</b> na Shopee, em 31 avaliações</p>
+<a class="nota" href="#avaliacoes"><span class="est" aria-hidden="true">★★★★★</span> <b>4,9 de 5</b> na Shopee, em 31 avaliações</a>
 <section>
 <h2>Em destaque na loja</h2>
 <div id="lista"></div>
 <a class="bt todos" href="https://br.shp.ee/xcdLw2Ec">Ver todas as peças</a>
+</section>
+<section id="avaliacoes">
+<h2>Quem comprou, gostou</h2>
+<div class="placar"><b>29 de 31</b><span>avaliações na Shopee são de 5 estrelas</span></div>
+<div id="falas"></div>
 </section>
 <section class="nome">
 <img src="img/suporte-nome.jpg" alt="Chaveiros verdes com nomes, e um deles aberto como suporte de celular">
@@ -118,6 +132,20 @@ for(const p of PECAS){
   d.append(el('h3',{textContent:p.titulo}),el('p',{textContent:p.texto}),el('span',{className:'ver',textContent:'Ver na Shopee'}));
   a.append(el('img',{src:p.foto,alt:'',width:716,height:716}),d);
   document.getElementById('lista').append(a);
+}
+// AVALIAÇÕES: textos reais da Shopee, copiados como o cliente escreveu. Não coloque nome nem usuário de quem comprou.
+// Números conferidos em 29/12/2026; ao atualizar, mude também a nota no alto e o "29 de 31".
+const FALAS = [
+  {texto:"O enfeite é uma graça, eu gostei muito! Chegou no prazo, bem embalado e a qualidade é ótima! Super recomendo.", peca:"Enfeite para tomada, dezembro de 2026"},
+  {texto:"Exatamente como anúncio! Lindo! Vendedora muito atenciosa! Ótima compra!", peca:"Kit Vila Natalina, outubro de 2026"},
+  {texto:"O tamanho é parecido com o que eu esperava, produto de boa qualidade e me entregaram rápido", peca:"Placa para porta ou parede, novembro de 2026"},
+  {texto:"Tudo lindo, veio tudo perfeitinho.", peca:"Porta-guardanapo, novembro de 2026"}
+];
+for(const f of FALAS){
+  const q=el('blockquote',{}),e=el('span',{className:'est',textContent:'★★★★★'});
+  e.setAttribute('role','img');e.setAttribute('aria-label','5 estrelas');
+  q.append(e,el('p',{textContent:'“'+f.texto+'”'}),el('footer',{textContent:f.peca}));
+  document.getElementById('falas').append(q);
 }
 document.querySelector('.bico').addEventListener('animationend',e=>{if(e.animationName==='bico')document.getElementById('pagina').classList.add('fim')});
 }
